@@ -9,10 +9,11 @@ Breadcrumbs are sequences of short strings indicating where you are in
 some big tree-like maze that is probably your code.  Hopefully the
 screenshot above clears it up.
 
-* `M-x breadcrumb-mode` is a global mode.  Will try to turn itself on
-  conservatively and only if there's a project.
+* `M-x breadcrumb-mode` is a global mode.  Shows breadcrumbs in the
+  header line.  Will try to turn itself on conservatively and only if
+  there's a project.
 
-* `M-x breadcrumb-local-mode` is a buffer-local minor mode, if you
+* `M-x breadcrumb-local-mode` is the buffer-local version, if you
   don't want the default heuristics for turning it on everywhere.
 
 * `M-x breadcrumb-opinionated-mode` is if you're feeling

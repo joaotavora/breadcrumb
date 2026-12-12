@@ -36,10 +36,11 @@
 ;;
 ;; To use this library:
 ;;
-;; * `M-x breadcrumb-mode` is a global mode.  Will try to turn itself
-;;   on conservatively and only if there's a project.
+;; * `M-x breadcrumb-mode` is a global mode.  Shows breadcrumbs in the
+;;   header line.  Will try to turn itself on conservatively and only
+;;   if there's a project.
 ;;
-;; * `M-x breadcrumb-local-mode` is a buffer-local minor mode, if you
+;; * `M-x breadcrumb-local-mode` is the buffer-local version, if you
 ;;    don't want the default heuristics for turning it on everywhere.
 ;;
 ;; * Manually put the mode-line constructs
@@ -507,7 +508,7 @@ propertized crumbs."
                'face 'bc-project-crumbs-face)))
 
 (defun bc--header-line ()
-  "Helper for `breadcrumb-headerline-mode'."
+  "Helper for `breadcrumb-local-mode'."
   (let ((x (cl-remove-if
             #'seq-empty-p (mapcar #'funcall
                                   '(bc-project-crumbs bc-imenu-crumbs)))))
@@ -515,7 +516,9 @@ propertized crumbs."
 
 ;;;###autoload
 (define-minor-mode breadcrumb-local-mode
-  "Header lines with breadcrumbs."
+  "Show project and Imenu breadcrumbs in the buffer's header line.
+This doesn't change the mode line.  See `breadcrumb-mode' to turn this
+on automatically in buffers visiting project files."
   :init-value nil
   (if bc-local-mode (add-to-list 'header-line-format '(:eval (bc--header-line)))
     (setq header-line-format (delete '(:eval (bc--header-line)) header-line-format))))
